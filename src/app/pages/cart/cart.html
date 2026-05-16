@@ -1,0 +1,92 @@
+<div class="cart-page">
+  <h1>Your Cart</h1>
+
+  @if (message) {
+    <div class="message">{{ message }}</div>
+  }
+
+  @if (cartItems.length === 0 && !message) {
+    <div class="empty-cart">
+      <p>🛒 Your cart is empty!</p>
+      <a routerLink="/menu" class="btn-menu">Browse Menu</a>
+    </div>
+  }
+
+  @if (cartItems.length > 0) {
+    <div class="cart-content">
+      <div class="cart-items">
+        @for (item of cartItems; track item.id) {
+          <div class="cart-item">
+            <img [src]="item.image" [alt]="item.name" />
+            <div class="item-info">
+              <h3>{{ item.name }}</h3>
+              <p class="item-price">${{ item.price }} each</p>
+              <div class="qty-controls">
+                <button class="qty-btn" (click)="updateQuantity(item, -1)">−</button>
+                <span class="qty-value">{{ item.quantity || 1 }}</span>
+                <button class="qty-btn" (click)="updateQuantity(item, 1)">+</button>
+              </div>
+            </div>
+            <div class="item-total">
+              <span class="line-total">${{ item.price * (item.quantity || 1) }}</span>
+              <button class="btn-remove" (click)="removeItem(item.productId || item.id)">✕ Remove</button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="cart-summary">
+        <h2>Order Summary</h2>
+        <div class="summary-row">
+          <span>Items ({{ cartItems.length }})</span>
+          <span>${{ total }}</span>
+        </div>
+
+        <!-- Promo Code -->
+        <div class="promo-section">
+          <label>Promo Code</label>
+          <div class="promo-input-row">
+            <input
+              type="text"
+              [(ngModel)]="promoCode"
+              placeholder="Enter code"
+              [class.applied]="discountApplied"
+              [disabled]="discountApplied"
+            />
+            <button class="btn-promo" (click)="applyPromo()" [disabled]="discountApplied">
+              {{ discountApplied ? '✓ Applied' : 'Apply' }}
+            </button>
+          </div>
+          @if (promoError) {
+            <p class="promo-error">{{ promoError }}</p>
+          }
+          @if (discountApplied) {
+            <p class="promo-success">🎉 10% discount applied!</p>
+          }
+        </div>
+
+        <div class="summary-row">
+          <span>Delivery</span>
+          <span class="free">Free</span>
+        </div>
+
+        @if (discountApplied) {
+          <div class="summary-row discount-row">
+            <span>Discount (10%)</span>
+            <span class="discount">-${{ (total * 0.1).toFixed(2) }}</span>
+          </div>
+        }
+
+        <div class="summary-row total-row">
+          <span>Total</span>
+          <span>${{ finalTotal }}</span>
+        </div>
+
+        <button class="btn-checkout" (click)="checkout()">
+          Checkout
+        </button>
+        <a routerLink="/menu" class="btn-continue">← Continue Shopping</a>
+      </div>
+    </div>
+  }
+</div>

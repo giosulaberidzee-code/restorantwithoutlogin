@@ -1,0 +1,145 @@
+<!-- Toast notification -->
+<div class="toast" [class.show]="toastVisible">
+  <span class="toast-icon">🛒</span>
+  {{ toastText }}
+</div>
+
+<div class="menu-page">
+  <aside class="filters">
+    <h2>Filters</h2>
+ 
+    <div class="filter-group">
+      <label>Search</label>
+      <input type="text" placeholder="Search dishes..."
+        [(ngModel)]="search" (input)="applyFilters()" />
+    </div>
+ 
+    <div class="filter-group">
+      <label>Categories</label>
+      @for (cat of categories; track cat.id) {
+        <div class="checkbox-item">
+          <input type="checkbox" [id]="'cat-'+cat.id"
+            (change)="toggleCategory(cat.id)"
+            [checked]="isSelected(cat.id)" />
+          <label [for]="'cat-'+cat.id">{{ cat.name }}</label>
+        </div>
+      }
+    </div>
+ 
+    <div class="filter-group">
+      <div class="vegetarian-toggle">
+        <label>Vegetarian Only</label>
+        <label class="toggle">
+          <input type="checkbox" [(ngModel)]="vegetarianOnly" (change)="applyFilters()" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+ 
+    <div class="filter-group">
+      <label>Spiciness (0-5)</label>
+      <input type="range" min="0" max="5" step="1"
+        [(ngModel)]="spiciness" (input)="applyFilters()" />
+      <span>{{ spiciness === 0 ? 'Level: not selected' : 'Level: ' + spiciness }}</span>
+    </div>
+ 
+    <div class="filter-group">
+      <label>Minimum Rating</label>
+      <input type="range" min="0" max="5" step="0.1"
+        [(ngModel)]="minRating" (input)="applyFilters()" />
+      <span>⭐ {{ minRating.toFixed(1) }}+</span>
+    </div>
+ 
+    <div class="filter-group">
+      <label>Min Price</label>
+      <input type="range" min="0" max="500" step="1"
+        [(ngModel)]="minPrice" (input)="applyFilters()" />
+      <span>$ {{ minPrice }}</span>
+    </div>
+ 
+    <div class="filter-group">
+      <label>Max Price</label>
+      <input type="range" min="0" max="500" step="1"
+        [(ngModel)]="maxPrice" (input)="applyFilters()" />
+      <span>$ {{ maxPrice }}</span>
+    </div>
+ 
+    <button class="btn-clear" (click)="clearFilters()">Clear All Filters</button>
+  </aside>
+ 
+  <main class="menu-main">
+    <h1>Menu</h1>
+    <p>Showing {{ filteredProducts.length }} products</p>
+ 
+    @if (filteredProducts.length === 0) {
+      <div class="no-results">
+        <p>😕 No dishes match your filters.</p>
+        <button class="btn-clear" (click)="clearFilters()">Clear Filters</button>
+      </div>
+    }
+ 
+    <div class="products-grid">
+      @for (item of pagedProducts; track item.id) {
+        <div class="card" (click)="openProduct(item)" style="cursor:pointer">
+          <img [src]="item.image" [alt]="item.name" />
+          <div class="content">
+            <div class="title">{{ item.name }}</div>
+            <div class="desc">{{ item.description }}</div>
+            <div class="rating">
+              <span class="star">⭐</span>
+              <span>{{ item.rate || item.rating }}</span>
+            </div>
+            @if (item.spiciness > 0) {
+              <div class="spicy">🌶️ Spiciness: {{ item.spiciness }}/5</div>
+            }
+            @if (item.isVegetarian) {
+              <div class="vegetarian">🥗 Vegetarian</div>
+            }
+            <div class="price">${{ item.price }}</div>
+            <button class="btn" (click)="$event.stopPropagation(); addToCart(item)"
+              [class.added]="cartMessage[item.id]">
+              {{ cartMessage[item.id] || 'Add to Cart' }}
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+ 
+    <div class="pagination">
+      @if (currentPage > 1) {
+        <button class="page-btn" (click)="prevPage()">← Previous</button>
+      }
+      <span class="page-info">{{ currentPage }} / {{ totalPages }}</span>
+      @if (currentPage < totalPages) {
+        <button class="page-btn" (click)="nextPage()">Next →</button>
+      }
+    </div>
+  </main>
+</div>
+
+@if (selectedProduct) {
+  <div class="modal-overlay" (click)="closeProduct()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <button class="modal-close" (click)="closeProduct()">✕</button>
+      <img [src]="selectedProduct.image" [alt]="selectedProduct.name" class="modal-img" />
+      <div class="modal-body">
+        <h2>{{ selectedProduct.name }}</h2>
+        <p class="modal-desc">{{ selectedProduct.description }}</p>
+        <div class="modal-meta">
+          <span class="modal-rating">⭐ {{ selectedProduct.rate || selectedProduct.rating }}</span>
+          @if (selectedProduct.spiciness > 0) {
+            <span class="modal-spicy">🌶️ Spiciness: {{ selectedProduct.spiciness }}/5</span>
+          }
+          @if (selectedProduct.isVegetarian) {
+            <span class="modal-veg">🥗 Vegetarian</span>
+          }
+        </div>
+        <div class="modal-price">${{ selectedProduct.price }}</div>
+        <button class="btn modal-add-btn" (click)="addToCartFromModal(selectedProduct)"
+          [class.added]="cartMessage[selectedProduct.id]">
+          {{ cartMessage[selectedProduct.id] || 'Add to Cart' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

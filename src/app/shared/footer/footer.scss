@@ -1,0 +1,67 @@
+.footer {
+  background: #f8f8f8;
+  padding: 40px;
+  margin-top: 60px;
+
+  &-content {
+    display: flex;
+    gap: 40px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+
+  &-brand {
+    h3 { color: #e8572a; font-size: 1.4rem; margin-bottom: 8px; }
+    p { color: #666; font-size: 0.9rem; }
+    .socials { margin-top: 12px; display: flex; gap: 10px; font-size: 1.2rem; cursor: pointer; }
+  }
+
+  &-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    h4 { font-weight: 700; margin-bottom: 4px; }
+    p { color: #666; font-size: 0.9rem; margin: 0; }
+    a { color: #666; text-decoration: none; font-size: 0.9rem; &:hover { color: #e8572a; } }
+  }
+
+  .newsletter {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    input {
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      outline: none;
+      flex: 1;
+    }
+    button {
+      background: #e8572a;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+  }
+
+  &-bottom {
+    text-align: center;
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+    a { color: #e8572a; font-weight: 600; }
+  }
+}
+  .promo-reveal {
+    margin-top: 10px;
+    background: #fff3ed;
+    border: 1px solid #e8572a;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+    color: #333;
+    strong { color: #e8572a; }
+  }

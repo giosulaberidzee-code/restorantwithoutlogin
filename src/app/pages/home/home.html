@@ -1,0 +1,54 @@
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Fine Dining Experience</span>
+    <h1>Where Every Dish<br>Tells a Story</h1>
+    <p>Fresh ingredients &bull; Authentic flavors &bull; Artful presentation</p>
+    <a routerLink="/menu" class="btn-order">Explore Our Menu</a>
+  </div>
+</section>
+
+<section class="popular">
+  <span class="section-eyebrow">Curated Selection</span>
+  <h2>Signature Dishes</h2>
+  <div class="popular-grid">
+    @if (popularProducts.length > 0) {
+      @for (item of popularProducts; track item.id) {
+        <div class="popular-card">
+          <img [src]="item.image" [alt]="item.name" />
+          <div class="popular-info">
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.description }}</p>
+            <span class="price">${{ item.price }}.00</span>
+          </div>
+        </div>
+      }
+    } @else {
+      <div class="popular-card">
+        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400" alt="Pastry" />
+        <div class="popular-info"><h3>Sfogliatelle</h3><p>Flaky Sicilian pastries with ricotta.</p><span class="price">$8.00</span></div>
+      </div>
+      <div class="popular-card">
+        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400" alt="Pizza" />
+        <div class="popular-info"><h3>Margherita</h3><p>Classic with fresh mozzarella and basil.</p><span class="price">$12.00</span></div>
+      </div>
+      <div class="popular-card">
+        <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400" alt="Tiramisu" />
+        <div class="popular-info"><h3>Tiramisù</h3><p>Coffee-soaked ladyfingers with mascarpone.</p><span class="price">$8.00</span></div>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="story">
+  <div class="story-content">
+    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600" alt="Chef" />
+    <div class="story-text">
+      <span class="section-eyebrow">Our Heritage</span>
+      <h2>Crafted with<br>Passion & Purpose</h2>
+      <p>At Foodie, we believe that great food brings people together. Our chefs use only the freshest ingredients to create dishes that delight your taste buds and warm your heart.</p>
+      <p>From traditional recipes passed down through generations to innovative modern cuisine, every dish is crafted with passion and care.</p>
+      <a routerLink="/menu" class="btn-explore">Discover More</a>
+    </div>
+  </div>
+</section>

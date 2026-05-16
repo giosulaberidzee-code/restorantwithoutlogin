@@ -1,0 +1,46 @@
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <h3>Foodie</h3>
+      <p>Delicious food delivered to your door</p>
+      <div class="socials">
+        <span>📘</span>
+        <span>📸</span>
+        <span>🐦</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>123 Food Street</p>
+      <p>City, State 12345</p>
+      <p>Phone: (555) 123-4567</p>
+      <p>Mon-Sun: 10AM - 10PM</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a routerLink="/menu">Menu</a>
+      <a routerLink="/">About</a>
+      <a routerLink="/">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Newsletter</h4>
+      <p>Subscribe to get special offers</p>
+      <div class="newsletter">
+        <input
+          type="email"
+          placeholder="Your email"
+          [(ngModel)]="email"
+        />
+        <button (click)="subscribe()">Subscribe</button>
+      </div>
+      @if (subscribed) {
+        <div class="promo-reveal">
+          🎉 Thanks! Use code <strong>ITSTEP</strong> for <strong>10% off</strong> your order!
+        </div>
+      }
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Created by: <a href="https://ge.itstep.org" target="_blank">IT Academy STEP Georgia</a></p>
+  </div>
+</footer>

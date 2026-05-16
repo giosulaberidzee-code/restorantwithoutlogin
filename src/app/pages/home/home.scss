@@ -1,0 +1,222 @@
+.hero {
+  position: relative;
+  background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600') center/cover no-repeat;
+  height: 620px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  &-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.72) 100%);
+  }
+
+  &-content {
+    position: relative;
+    z-index: 1;
+    color: white;
+    padding: 0 20px;
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      letter-spacing: 0.02em;
+      color: white;
+    }
+
+    p {
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 44px;
+      opacity: 0.7;
+      font-weight: 300;
+    }
+  }
+}
+
+.btn-order {
+  background: transparent;
+  color: white;
+  padding: 14px 44px;
+  border: 1px solid var(--gold);
+  text-decoration: none;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  color: var(--gold);
+
+  &:hover {
+    background: var(--gold);
+    color: var(--dark);
+  }
+}
+
+.popular {
+  padding: 90px 60px;
+  text-align: center;
+  background: var(--cream);
+
+  .section-eyebrow {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    margin-bottom: 60px;
+    color: var(--dark);
+  }
+
+  &-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  &-card {
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: transform 0.3s;
+    background: white;
+
+    &:hover { transform: translateY(-6px); }
+
+    img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      filter: brightness(0.95);
+      transition: filter 0.3s;
+    }
+
+    &:hover img { filter: brightness(1); }
+
+    .popular-info {
+      padding: 24px 20px;
+      text-align: left;
+      border-top: 1px solid var(--border);
+
+      h3 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.4rem;
+        font-weight: 400;
+        margin-bottom: 8px;
+      }
+
+      p {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-bottom: 14px;
+        line-height: 1.7;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .price {
+        color: var(--gold-dark);
+        font-weight: 500;
+        font-size: 0.9rem;
+        letter-spacing: 0.06em;
+      }
+    }
+  }
+}
+
+.story {
+  padding: 100px 60px;
+  background: var(--dark);
+
+  &-content {
+    display: flex;
+    gap: 80px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+
+    img {
+      width: 45%;
+      object-fit: cover;
+      height: 420px;
+      filter: brightness(0.9) sepia(0.08);
+    }
+  }
+
+  &-text {
+    flex: 1;
+
+    .section-eyebrow {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      margin-bottom: 28px;
+      color: white;
+    }
+
+    p {
+      color: rgba(255,255,255,0.55);
+      line-height: 1.9;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+      font-weight: 300;
+    }
+  }
+}
+
+.btn-explore {
+  display: inline-block;
+  margin-top: 20px;
+  background: transparent;
+  color: var(--gold);
+  padding: 12px 36px;
+  border: 1px solid var(--gold);
+  text-decoration: none;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: all 0.3s;
+
+  &:hover {
+    background: var(--gold);
+    color: var(--dark);
+  }
+}
